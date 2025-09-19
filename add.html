@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก - แอปบันทึกการบ้าน</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #4ecdc4;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 20% 80%, rgba(120, 219, 226, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(77, 208, 225, 0.3) 0%, transparent 50%);
+            background-size: 60px 60px, 100% 100%, 100% 100%;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .app-info h1 {
+            font-size: 22px;
+            color: #2d7d8a;
+            margin-bottom: 3px;
+        }
+
+        .app-info p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 2px solid #4ecdc4;
+            color: #4ecdc4;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #4ecdc4;
+            color: white;
+        }
+
+        /* Dashboard Stats */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d7d8a;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 20px;
+        }
+
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Quick Add Task Form */
+        .quick-add-task {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d7d8a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .file-type-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .file-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            font-size: 12px;
+        }
+
+        .file-option:hover {
+            border-color: #4ecdc4;
+        }
+
+        .file-option input[type="radio"] {
+            accent-color: #4ecdc4;
+        }
+
+        .file-option:has(input[type="radio"]:checked) {
+            border-color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.05);
+        }
+
+        .priority-options {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .priority-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .priority-low { color: #059669; }
+        .priority-low.selected { background: #d1fae5; border-color: #059669; }
+
+        .priority-medium { color: #d97706; }
+        .priority-medium.selected { background: #fed7aa; border-color: #d97706; }
+
+        .priority-high { color: #dc2626; }
+        .priority-high.selected { background: #fecaca; border-color: #dc2626; }
+
+        .add-task-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .add-task-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        /* Task List */
+        .task-list {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 20px;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            border-color: #4ecdc4;
+            background: #4ecdc4;
+            color: white;
+        }
+
+        .task-item {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-item.overdue {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .task-item.completed {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+            opacity: 0.7;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .task-subject {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .task-priority {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .priority-low-badge { background: #d1fae5; color: #065f46; }
+        .priority-medium-badge { background: #fed7aa; color: #9a3412; }
+        .priority-high-badge { background: #fecaca; color: #991b1b; }
+
+        .task-dates {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .task-action-btn {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .complete-btn {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .edit-btn {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .delete-btn {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        /* Right Panel */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 12px 15px;
+            border: 2px solid #4ecdc4;
+            border-radius: 10px;
+            background: white;
+            color: #4ecdc4;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-btn:hover {
+            background: #4ecdc4;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .date-row {
+                grid-template-columns: 1fr;
+            }
+
+            .file-type-options {
+                grid-template-columns: 1fr;
+            }
+
+            .priority-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-icon">📚</div>
+                <div class="app-info">
+                    <h1>บันทึกงานค้าง</h1>
+                    <p>จัดการงานอย่างมีประสิทธิภาพ เพิ่มรู้อย่างเป็นระบบ</p>
+                </div>
+            </div>
+            <div class="user-section">
+                <button class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-number" id="totalTasks">0</div>
+                <div class="stat-label">งานทั้งหมด</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-number" id="pendingTasks">0</div>
+                <div class="stat-label">งานค้าง</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-number" id="completedTasks">0</div>
+                <div class="stat-label">งานเสร็จ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-number" id="overdueTasks">0</div>
+                <div class="stat-label">งานเกินกำหนด</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="left-panel">
+                <!-- Quick Add Task Form -->
+                <div class="quick-add-task">
+                    <h2 class="section-title">📝 เพิ่มงานใหม่</h2>
+                    <form id="quickAddForm">
+                        <div class="form-group">
+                            <label for="subject" class="form-label">📚 รายวิชา</label>
+                            <input type="text" id="subject" name="subject" class="form-input" 
+                                   placeholder="เช่น คณิตศาสตร์, ภาษาอังกฤษ, วิทยาศาสตร์" required>
+                        </div>
+
+                        <div class="date-row">
+                            <div class="form-group">
+                                <label for="assignDate" class="form-label">📅 วันสั่งงาน</label>
+                                <input type="date" id="assignDate" name="assignDate" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dueDate" class="form-label">⏰ วันที่ส่งงาน</label>
+                                <input type="date" id="dueDate" name="dueDate" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">📄 แบบไฟล์</label>
+                            <div class="file-type-options">
+                                <label class="file-option">
+                                    <input type="radio" name="fileType" value="เลือกไฟล์" required>
+                                    <span>📎 เลือกไฟล์</span>
+                                </label>
+                                <label class="file-option">
+                                    <input type="radio" name="fileType" value="ไม่มีไฟล์" required>
+                                    <span>❌ ไม่มีไฟล์</span>
+                                </label>
+                                <label class="file-option">
+                                    <input type="radio" name="fileType" value="เขียนมือ" required>
+                                    <span>✍️ เขียนมือ</span>
+                                </label>
+                                <label class="file-option">
+                                    <input type="radio" name="fileType" value="พิมพ์เอกสาร" required>
+                                    <span>💻 พิมพ์เอกสาร</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🎯 ระดับความสำคัญ</label>
+                            <div class="priority-options">
+                                <div class="priority-btn priority-low" data-priority="ต่ำ">🟢 ต่ำ</div>
+                                <div class="priority-btn priority-medium selected" data-priority="ปกติ">🟡 ปกติ</div>
+                                <div class="priority-btn priority-high" data-priority="สูง">🔴 สูง</div>
+                            </div>
+                            <input type="hidden" id="priority" name="priority" value="ปกติ">
+                        </div>
+
+                        <button type="submit" class="add-task-btn">➕ เพิ่มงาน</button>
+                    </form>
+                </div>
+
+                <!-- Task List -->
+                <div class="task-list">
+                    <h2 class="section-title">📋 รายการงาน</h2>
+                    <div class="task-filters">
+                        <div class="filter-btn active" data-filter="all">ทั้งหมด</div>
+                        <div class="filter-btn" data-filter="pending">รอดำเนินการ</div>
+                        <div class="filter-btn" data-filter="completed">เสร็จแล้ว</div>
+                        <div class="filter-btn" data-filter="overdue">เกินกำหนด</div>
+                    </div>
+                    <div id="taskList">
+                        <div style="text-align: center; color: #666; padding: 40px;">
+                            📝 ยังไม่มีงาน เพิ่มงานใหม่เพื่อเริ่มต้น
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <!-- Chart Section -->
+                <div class="chart-section">
+                    <h2 class="section-title">📊 สถิติงาน</h2>
+                    <div class="chart-container">
+                        <canvas id="taskChart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2 class="section-title">⚡ ดำเนินการเร็ว</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="openDetailedAdd()">
+                            📝 เพิ่มงานแบบละเอียด
+                        </button>
+                        <button class="action-btn" onclick="exportTasks()">
+                            📤 ส่งออกข้อมูล
+                        </button>
+                        <button class="action-btn" onclick="viewCalendar()">
+                            📅 ดูปฏิทิน
+                        </button>
+                        <button class="action-btn" onclick="viewReports()">
+                            📈 ดูรายงาน
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        let tasks = [];
+        let taskIdCounter = 1;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+            updateStats();
+            renderTaskList();
+            drawChart();
+        });
+
+        function initializePage() {
+            // Set default dates
+            const today = new Date();
+            const nextWeek = new Date(today);
+            nextWeek.setDate(nextWeek.getDate() + 7);
+
+            document.getElementById('assignDate').value = today.toISOString().split('T')[0];
+            document.getElementById('dueDate').value = nextWeek.toISOString().split('T')[0];
+
+            // Setup priority buttons
+            setupPriorityButtons();
+            // Setup form submission
+            setupFormSubmission();
+            // Setup filters
+            setupFilters();
+        }
+
+        function setupPriorityButtons() {
+            const priorityBtns = document.querySelectorAll('.priority-btn');
+            const priorityInput = document.getElementById('priority');
+
+            priorityBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    priorityBtns.forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    priorityInput.value = this.dataset.priority;
+                });
+            });
+        }
+
+        function setupFormSubmission() {
+            const form = document.getElementById('quickAddForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNewTask();
+            });
+        }
+
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    renderTaskList(this.dataset.filter);
+                });
+            });
+        }
+
+        function addNewTask() {
+            const formData = new FormData(document.getElementById('quickAddForm'));
+            const task = {
+                id: taskIdCounter++,
+                subject: formData.get('subject'),
+                assignDate: formData.get('assignDate'),
+                dueDate: formData.get('dueDate'),
+                fileType: formData.get('fileType'),
+                priority: formData.get('priority'),
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+
+            tasks.push(task);
+            updateStats();
+            renderTaskList();
+            drawChart();
+            
+            // Reset form
+            document.getElementById('quickAddForm').reset();
+            // Reset to default dates and priority
+            initializePage();
+
+            // Show success message
+            showNotification('เพิ่มงานเรียบร้อยแล้ว! 🎉');
+        }
+
+        function updateStats() {
+            const total = tasks.length;
+            const pending = tasks.filter(t => t.status === 'pending').length;
+            const completed = tasks.filter(t => t.status === 'completed').length;
+            const overdue = tasks.filter(t => {
+                return t.status === 'pending' && new Date(t.dueDate) < new Date();
+            }).length;
+
+            document.getElementById('totalTasks').textContent = total;
+            document.getElementById('pendingTasks').textContent = pending;
+            document.getElementById('completedTasks').textContent = completed;
+            document.getElementById('overdueTasks').textContent = overdue;
+        }
+
+        function renderTaskList(filter = 'all') {
+            const taskList = document.getElementById('taskList');
+            let filteredTasks = tasks;
+
+            switch(filter) {
+                case 'pending':
+                    filteredTasks = tasks.filter(t => t.status === 'pending');
+                    break;
+                case 'completed':
+                    filteredTasks = tasks.filter(t => t.status === 'completed');
+                    break;
+                case 'overdue':
+                    filteredTasks = tasks.filter(t => 
+                        t.status === 'pending' && new Date(t.dueDate) < new Date()
+                    );
+                    break;
+            }
+
+            if (filteredTasks.length === 0) {
+                taskList.innerHTML = '<div style="text-align: center; color: #666; padding: 40px;">📝 ไม่มีงานในหมวดนี้</div>';
+                return;
+            }
+
+            taskList.innerHTML = filteredTasks.map(task => {
+                const isOverdue = task.status === 'pending' && new Date(task.dueDate) < new Date();
+                const priorityClass = `priority-${task.priority === 'ต่ำ' ? 'low' : task.priority === 'สูง' ? 'high' : 'medium'}-badge`;
+                
+                return `
+                    <div class="task-item ${task.status === 'completed' ? 'completed' : ''} ${isOverdue ? 'overdue' : ''}">
+                        <div class="task-header">
+                            <div class="task-subject">${task.subject}</div>
+                            <div class="task-priority ${priorityClass}">${task.priority}</div>
+                        </div>
+                        <div class="task-dates">
+                            📅 สั่ง: ${formatDate(task.assignDate)} | ⏰ ส่ง: ${formatDate(task.dueDate)} | 📄 ${task.fileType}
+                        </div>
+                        <div class="task-actions">
+                            ${task.status === 'pending' ? `<button class="task-action-btn complete-btn" onclick="completeTask(${task.id})">✅ เสร็จ</button>` : ''}
+                            <button class="task-action-btn edit-btn" onclick="editTask(${task.id})">✏️ แก้ไข</button>
+                            <button class="task-action-btn delete-btn" onclick="deleteTask(${task.id})">🗑️ ลบ</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function completeTask(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = 'completed';
+                task.completedAt = new Date().toISOString();
+                updateStats();
+                renderTaskList();
+                drawChart();
+                showNotification('งานเสร็จเรียบร้อย! 🎉');
+            }
+        }
+
+        function editTask(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                // Fill form with task data
+                document.getElementById('subject').value = task.subject;
+                document.getElementById('assignDate').value = task.assignDate;
+                document.getElementById('dueDate').value = task.dueDate;
+                document.querySelector(`input[name="fileType"][value="${task.fileType}"]`).checked = true;
+                
+                // Set priority
+                document.querySelectorAll('.priority-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                    if (btn.dataset.priority === task.priority) {
+                        btn.classList.add('selected');
+                    }
+                });
+                document.getElementById('priority').value = task.priority;
+
+                // Delete original task
+                deleteTask(taskId, false);
+                
+                showNotification('ข้อมูลถูกโหลดในฟอร์มแล้ว แก้ไขและกดเพิ่มงาน');
+            }
+        }
+
+        function deleteTask(taskId, showMessage = true) {
+            tasks = tasks.filter(t => t.id !== taskId);
+            updateStats();
+            renderTaskList();
+            drawChart();
+            if (showMessage) {
+                showNotification('ลบงานเรียบร้อยแล้ว');
+            }
+        }
+
+        function drawChart() {
+            const canvas = document.getElementById('taskChart');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const pending = tasks.filter(t => t.status === 'pending').length;
+            const completed = tasks.filter(t => t.status === 'completed').length;
+            const overdue = tasks.filter(t => t.status === 'pending' && new Date(t.dueDate) < new Date()).length;
+            const normalPending = pending - overdue;
+            
+            if (tasks.length === 0) {
+                // Draw empty state
+                ctx.fillStyle = '#e5e7eb';
+                ctx.font = '14px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('ยังไม่มีข้อมูล', canvas.width / 2, canvas.height / 2 - 10);
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = '12px Arial';
+                ctx.fillText('เพิ่มงานเพื่อดูสถิติ', canvas.width / 2, canvas.height / 2 + 10);
+                return;
+            }
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 65;
+            const innerRadius = 30;
+            
+            const total = tasks.length;
+            let startAngle = -Math.PI / 2; // Start from top
+            
+            // Data for chart
+            const chartData = [
+                { value: completed, color: '#10b981', label: 'เสร็จแล้ว', lightColor: '#34d399' },
+                { value: normalPending, color: '#3b82f6', label: 'รอดำเนินการ', lightColor: '#60a5fa' },
+                { value: overdue, color: '#ef4444', label: 'เกินกำหนด', lightColor: '#f87171' }
+            ].filter(item => item.value > 0);
+
+            // Draw segments with gradient effect
+            chartData.forEach((segment, index) => {
+                const angle = (segment.value / total) * 2 * Math.PI;
+                
+                // Create gradient
+                const gradient = ctx.createRadialGradient(centerX, centerY, innerRadius, centerX, centerY, radius);
+                gradient.addColorStop(0, segment.lightColor);
+                gradient.addColorStop(1, segment.color);
+                
+                // Draw segment
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, startAngle + angle);
+                ctx.closePath();
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                
+                // Add subtle stroke
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                startAngle += angle;
+            });
+            
+            // Draw inner circle (donut effect) with gradient
+            const innerGradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, innerRadius);
+            innerGradient.addColorStop(0, '#ffffff');
+            innerGradient.addColorStop(1, '#f8fafc');
+            
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, innerRadius, 0, 2 * Math.PI);
+            ctx.fillStyle = innerGradient;
+            ctx.fill();
+            
+            // Add shadow to inner circle
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            // Draw total number in center with better styling
+            ctx.fillStyle = '#1f2937';
+            ctx.font = 'bold 20px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(total.toString(), centerX, centerY - 5);
+            
+            ctx.fillStyle = '#6b7280';
+            ctx.font = '10px Arial';
+            ctx.fillText('งานทั้งหมด', centerX, centerY + 10);
+            
+            // Draw enhanced legend
+            const legendStartY = canvas.height - 40;
+            const legendItemWidth = 85;
+            
+            chartData.forEach((segment, index) => {
+                const legendX = 20 + (index * legendItemWidth);
+                
+                // Draw colored circle
+                ctx.beginPath();
+                ctx.arc(legendX, legendStartY, 6, 0, 2 * Math.PI);
+                ctx.fillStyle = segment.color;
+                ctx.fill();
+                
+                // Add glow effect
+                ctx.shadowColor = segment.color;
+                ctx.shadowBlur = 4;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                
+                // Draw text
+                ctx.fillStyle = '#374151';
+                ctx.font = 'bold 10px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(segment.value.toString(), legendX + 12, legendStartY - 5);
+                
+                ctx.fillStyle = '#6b7280';
+                ctx.font = '9px Arial';
+                ctx.fillText(segment.label, legendX + 12, legendStartY + 6);
+            });
+            
+            // Add subtle animation effect (optional)
+            if (typeof drawChart.frame === 'undefined') {
+                drawChart.frame = 0;
+            }
+            
+            drawChart.frame++;
+            
+            // Add a subtle pulsing effect to the center
+            if (drawChart.frame % 60 < 30) {
+                const pulseRadius = innerRadius + Math.sin(drawChart.frame * 0.1) * 2;
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, pulseRadius, 0, 2 * Math.PI);
+                ctx.strokeStyle = 'rgba(78, 205, 196, 0.3)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+        }
+
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4ecdc4;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                font-weight: 500;
+                animation: slideInRight 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            // Add animation keyframes
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideInRight 0.3s ease reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Quick action functions
+        function openDetailedAdd() {
+            alert('เปิดหน้าเพิ่มงานแบบละเอียด\n(ในระบบจริงจะไปหน้าใหม่)');
+        }
+
+        function exportTasks() {
+            if (tasks.length === 0) {
+                alert('ไม่มีข้อมูลให้ส่งออก');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(tasks, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `homework-tasks-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+            showNotification('ส่งออกข้อมูลเรียบร้อย! 📤');
+        }
+
+        function viewCalendar() {
+            alert('เปิดปฏิทินแสดงงาน\n(ในระบบจริงจะเป็นปฏิทินโต้ตอบได้)');
+        }
+
+        function viewReports() {
+            alert('เปิดหน้ารายงานสถิติ\n(ในระบบจริงจะมีกราฟและสถิติละเอียด)');
+        }
+
+        function logout() {
+            if (confirm('คุณต้องการออกจากระบบหรือไม่?')) {
+                showNotification('ออกจากระบบเรียบร้อย');
+                setTimeout(() => {
+                    // In real app, this would redirect to login page
+                    window.location.href = '#login';
+                    showLoginRedirect();
+                }, 1500);
+            }
+        }
+
+        function showLoginRedirect() {
+            // Create overlay for demo
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.9);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 18px;
+                text-align: center;
+                line-height: 1.6;
+            `;
+            
+            overlay.innerHTML = `
+                <div>
+                    <div style="font-size: 48px; margin-bottom: 20px;">👋</div>
+                    <div style="font-size: 24px; margin-bottom: 10px;">ออกจากระบบแล้ว</div>
+                    <div style="margin-bottom: 20px;">ขอบคุณที่ใช้แอปบันทึกการบ้าน</div>
+                    <div style="font-size: 14px; opacity: 0.8;">ในระบบจริงจะกลับไปหน้า Login</div>
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="margin-top: 20px; padding: 10px 20px; background: #4ecdc4; 
+                                   border: none; border-radius: 5px; color: white; cursor: pointer;">
+                        ปิด
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+        }
+
+        // Add some demo tasks for demonstration
+        function addDemoTasks() {
+            const demoTasks = [
+                {
+                    id: taskIdCounter++,
+                    subject: 'คณิตศาสตร์',
+                    assignDate: '2025-01-15',
+                    dueDate: '2025-01-20',
+                    fileType: 'เขียนมือ',
+                    priority: 'สูง',
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: taskIdCounter++,
+                    subject: 'ภาษาอังกฤษ',
+                    assignDate: '2025-01-10',
+                    dueDate: '2025-01-18',
+                    fileType: 'พิมพ์เอกสาร',
+                    priority: 'ปกติ',
+                    status: 'completed',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: taskIdCounter++,
+                    subject: 'วิทยาศาสตร์',
+                    assignDate: '2025-01-05',
+                    dueDate: '2025-01-12',
+                    fileType: 'เลือกไฟล์',
+                    priority: 'ต่ำ',
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            
+            tasks = [...tasks, ...demoTasks];
+            updateStats();
+            renderTaskList();
+            drawChart();
+        }
+
+        // Uncomment to load demo data
+        // addDemoTasks();
+    </script>
+</body>
+</html>

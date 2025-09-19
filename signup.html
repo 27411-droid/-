@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก - แอปบันทึกการบ้าน</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #4ecdc4;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 20% 80%, rgba(120, 219, 226, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(77, 208, 225, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(56, 178, 172, 0.2) 0%, transparent 50%);
+            background-size: 60px 60px, 100% 100%, 100% 100%, 100% 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20h10v10H20zM40 40h20v20H40zM70 10h15v15H70zM10 60h25v25H10zM60 70h10v10H60z'/%3E%3Ccircle cx='25' cy='75' r='8'/%3E%3Ccircle cx='80' cy='30' r='6'/%3E%3Cpath d='M15 15l5 5M85 85l5 5M15 85l5-5M85 15l5-5' stroke='%23ffffff' stroke-width='1' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(10px, -10px) rotate(1deg); }
+            66% { transform: translate(-5px, 5px) rotate(-0.5deg); }
+        }
+
+        .register-container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.5);
+            width: 100%;
+            max-width: 450px;
+            transform: translateY(0);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+        }
+
+        .register-container:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 50%, #2d7d8a 100%);
+            border-radius: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            margin-bottom: 20px;
+            animation: logoFloat 3s ease-in-out infinite;
+            box-shadow: 
+                0 10px 30px rgba(78, 205, 196, 0.4),
+                0 0 0 4px rgba(255, 255, 255, 0.3),
+                inset 0 2px 10px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 2s infinite;
+        }
+
+        .logo-icon::after {
+            content: '🎓✨';
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.3;
+            animation: iconPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-8px) rotate(1deg) scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes iconPulse {
+            0% { transform: scale(0.8) rotate(-2deg); opacity: 0.2; }
+            100% { transform: scale(1.2) rotate(2deg); opacity: 0.4; }
+        }
+
+        .app-title {
+            color: #333;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #2d7d8a, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .app-subtitle {
+            color: #555;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            flex: 1;
+        }
+
+        .form-label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .form-input:valid {
+            border-color: #10b981;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 32px;
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #333;
+        }
+
+        .terms-agreement {
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #4ecdc4;
+            margin-top: 2px;
+        }
+
+        .terms-checkbox a {
+            color: #4ecdc4;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .terms-checkbox a:hover {
+            color: #44a08d;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+
+        .register-btn.loading {
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #44a08d;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc2626;
+            display: none;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            color: #16a34a;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border-left: 4px solid #16a34a;
+            display: none;
+        }
+
+        .password-strength {
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        .strength-bar {
+            height: 3px;
+            background: #e1e5e9;
+            border-radius: 2px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+
+        .strength-progress {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak { background: #ef4444; width: 25%; }
+        .strength-medium { background: #f59e0b; width: 50%; }
+        .strength-good { background: #10b981; width: 75%; }
+        .strength-strong { background: #059669; width: 100%; }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <div class="logo-icon">👨‍🎓</div>
+            <h1 class="app-title">สมัครสมาชิก</h1>
+            <p class="app-subtitle">เข้าร่วมชุมชนนักเรียนที่เรียนรู้อย่างมีระบบ</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <form id="registerForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName" class="form-label">ชื่อ</label>
+                    <input type="text" id="firstName" name="firstName" class="form-input" required 
+                           placeholder="กรอกชื่อของคุณ">
+                </div>
+                <div class="form-group">
+                    <label for="lastName" class="form-label">นามสกุล</label>
+                    <input type="text" id="lastName" name="lastName" class="form-input" required 
+                           placeholder="กรอกนามสกุลของคุณ">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">อีเมล</label>
+                <input type="email" id="email" name="email" class="form-input" required 
+                       placeholder="กรอกอีเมลของคุณ">
+            </div>
+
+            <div class="form-group">
+                <label for="phone" class="form-label">เบอร์โทรศัพท์</label>
+                <input type="tel" id="phone" name="phone" class="form-input" 
+                       placeholder="กรอกเบอร์โทรศัพท์ (ไม่บังคับ)">
+            </div>
+
+            <div class="form-group" style="position: relative;">
+                <label for="password" class="form-label">รหัสผ่าน</label>
+                <input type="password" id="password" name="password" class="form-input" required 
+                       placeholder="สร้างรหัสผ่านที่แข็งแรง">
+                <button type="button" class="password-toggle" id="togglePassword">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+                <div class="password-strength">
+                    <div class="strength-bar">
+                        <div class="strength-progress" id="strengthProgress"></div>
+                    </div>
+                    <span id="strengthText">ความแข็งแรงของรหัสผ่าน</span>
+                </div>
+            </div>
+
+            <div class="form-group" style="position: relative;">
+                <label for="confirmPassword" class="form-label">ยืนยันรหัสผ่าน</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" required 
+                       placeholder="ยืนยันรหัสผ่านอีกครั้ง">
+                <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="terms-agreement">
+                <label class="terms-checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <span>ฉันยอมรับ <a href="#" onclick="showTerms()">ข้อกำหนดการใช้งาน</a> และ <a href="#" onclick="showPrivacy()">นโยบายความเป็นส่วนตัว</a></span>
+                </label>
+            </div>
+
+            <button type="submit" class="register-btn" id="registerBtn">
+                <span class="loading-spinner" id="loadingSpinner"></span>
+                <span id="btnText">สมัครสมาชิก</span>
+            </button>
+        </form>
+
+        <div class="login-link">
+            มีบัญชีอยู่แล้ว? <a href="login.html" id="loginLink">เข้าสู่ระบบ</a>
+        </div>
+    </div>
+
+    <script>
+        // Password toggles
+        function setupPasswordToggle(toggleId, inputId) {
+            const toggle = document.getElementById(toggleId);
+            const input = document.getElementById(inputId);
+            
+            toggle.addEventListener('click', function() {
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                
+                if (type === 'password') {
+                    this.innerHTML = `
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    `;
+                } else {
+                    this.innerHTML = `
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    `;
+                }
+            });
+        }
+
+        setupPasswordToggle('togglePassword', 'password');
+        setupPasswordToggle('toggleConfirmPassword', 'confirmPassword');
+
+        // Password strength checker
+        const passwordInput = document.getElementById('password');
+        const strengthProgress = document.getElementById('strengthProgress');
+        const strengthText = document.getElementById('strengthText');
+
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            let feedback = '';
+
+            if (password.length >= 8) strength += 1;
+            if (/[a-z]/.test(password)) strength += 1;
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+
+            strengthProgress.className = 'strength-progress';
+            
+            switch (strength) {
+                case 0:
+                case 1:
+                    strengthProgress.classList.add('strength-weak');
+                    feedback = 'รหัสผ่านอ่อนแอ';
+                    break;
+                case 2:
+                case 3:
+                    strengthProgress.classList.add('strength-medium');
+                    feedback = 'รหัสผ่านปานกลาง';
+                    break;
+                case 4:
+                    strengthProgress.classList.add('strength-good');
+                    feedback = 'รหัสผ่านดี';
+                    break;
+                case 5:
+                    strengthProgress.classList.add('strength-strong');
+                    feedback = 'รหัสผ่านแข็งแรง';
+                    break;
+            }
+
+            strengthText.textContent = password.length > 0 ? feedback : 'ความแข็งแรงของรหัสผ่าน';
+        }
+
+        passwordInput.addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+        });
+
+        // Form submission
+        const registerForm = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const btnText = document.getElementById('btnText');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Hide previous messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            // Get form data
+            const formData = new FormData(registerForm);
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+            const terms = formData.get('terms');
+
+            // Validation
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'รหัสผ่านไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (!terms) {
+                errorMessage.textContent = 'กรุณายอมรับข้อกำหนดการใช้งาน';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 6) {
+                errorMessage.textContent = 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Show loading state
+            registerBtn.classList.add('loading');
+            loadingSpinner.style.display = 'inline-block';
+            btnText.textContent = 'กำลังสมัครสมาชิก...';
+
+            // Simulate API call
+            setTimeout(() => {
+                // Reset loading state
+                registerBtn.classList.remove('loading');
+                loadingSpinner.style.display = 'none';
+                btnText.textContent = 'สมัครสมาชิก';
+
+                // Demo success
+                successMessage.textContent = 'สมัครสมาชิกสำเร็จ! กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี';
+                successMessage.style.display = 'block';
+                registerForm.reset();
+                strengthProgress.className = 'strength-progress';
+                strengthText.textContent = 'ความแข็งแรงของรหัสผ่าน';
+            }, 2000);
+        });
+
+        // Helper functions
+        function showTerms() {
+            alert('ข้อกำหนดการใช้งาน\n\n1. ใช้แอปอย่างถูกต้อง\n2. ไม่ทำลายระบบ\n3. เคารพผู้อื่น\n\n(นี่เป็นตัวอย่าง ในระบบจริงจะเป็น popup หรือหน้าใหม่)');
+        }
+
+        function showPrivacy() {
+            alert('นโยบายความเป็นส่วนตัว\n\nเราจะปกป้องข้อมูลส่วนบุคคลของคุณ และไม่เปิดเผยให้บุคคลที่สาม\n\n(นี่เป็นตัวอย่าง ในระบบจริงจะเป็น popup หรือหน้าใหม่)');
+        }
+    </script>
+</body>
+</html>
